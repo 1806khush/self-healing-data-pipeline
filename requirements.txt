@@ -1,0 +1,39 @@
+# ─── Core data ────────────────────────────────────────────────────────────────
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.11.0           # percentile / statistical helpers
+
+# ─── Jupyter ──────────────────────────────────────────────────────────────────
+jupyter>=1.0.0
+notebook>=7.0.0
+ipykernel>=6.0.0
+ipython>=8.0.0          # clear_output / display for live dashboard
+
+# ─── Data validation ──────────────────────────────────────────────────────────
+great-expectations>=0.18.0
+
+# ─── Agent orchestration ──────────────────────────────────────────────────────
+langgraph>=0.1.0        # primary multi-agent framework
+# crewai>=0.30.0        # alternative (not used in current implementation)
+
+# ─── LLM backends ─────────────────────────────────────────────────────────────
+ollama>=0.1.0           # local LLM — llama3.2 (primary, no API cost)
+anthropic>=0.25.0       # Claude API (optional)
+openai>=1.0.0           # OpenAI API (optional)
+
+# ─── Visualisation ────────────────────────────────────────────────────────────
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# ─── Testing ──────────────────────────────────────────────────────────────────
+pytest>=7.0.0
+
+# ─── Utilities ────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0    # API keys via .env
+tqdm>=4.65.0            # progress bars
+watchdog>=3.0.0         # file watching / live stream simulation
+
+# ─── stdlib (no install needed, listed for reference) ─────────────────────────
+# tracemalloc  — memory tracking in stress tests (Python 3.11 stdlib)
+# json         — JSONL audit trail
+# pathlib      — cross-platform path handling

@@ -1,0 +1,298 @@
+{
+  "name": "nyc_yellow_taxi_quality_suite",
+  "description": "Great Expectations suite for NYC Yellow Taxi 2024 pipeline validation",
+  "expectations": [
+    {
+      "type": "expect_table_columns_to_match_set",
+      "kwargs": {
+        "column_set": [
+          "VendorID",
+          "tpep_pickup_datetime",
+          "tpep_dropoff_datetime",
+          "passenger_count",
+          "trip_distance",
+          "RatecodeID",
+          "store_and_fwd_flag",
+          "PULocationID",
+          "DOLocationID",
+          "payment_type",
+          "fare_amount",
+          "extra",
+          "mta_tax",
+          "tip_amount",
+          "tolls_amount",
+          "improvement_surcharge",
+          "total_amount",
+          "congestion_surcharge",
+          "Airport_fee"
+        ],
+        "exact_match": true
+      },
+      "meta": {
+        "category": "schema"
+      }
+    },
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "VendorID"
+      },
+      "meta": {
+        "category": "nulls"
+      }
+    },
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "tpep_pickup_datetime"
+      },
+      "meta": {
+        "category": "nulls"
+      }
+    },
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "tpep_dropoff_datetime"
+      },
+      "meta": {
+        "category": "nulls"
+      }
+    },
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "trip_distance"
+      },
+      "meta": {
+        "category": "nulls"
+      }
+    },
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "fare_amount"
+      },
+      "meta": {
+        "category": "nulls"
+      }
+    },
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "total_amount"
+      },
+      "meta": {
+        "category": "nulls"
+      }
+    },
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "passenger_count",
+        "mostly": 0.99
+      },
+      "meta": {
+        "category": "nulls",
+        "note": "Up to 1% nulls acceptable \u2014 vendor-level behaviour"
+      }
+    },
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "congestion_surcharge",
+        "mostly": 0.99
+      },
+      "meta": {
+        "category": "nulls"
+      }
+    },
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "Airport_fee",
+        "mostly": 0.99
+      },
+      "meta": {
+        "category": "nulls"
+      }
+    },
+    {
+      "type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "VendorID",
+        "min_value": 1,
+        "max_value": 2
+      },
+      "meta": {
+        "category": "ranges"
+      }
+    },
+    {
+      "type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "passenger_count",
+        "min_value": 1,
+        "max_value": 6,
+        "mostly": 0.99
+      },
+      "meta": {
+        "category": "ranges"
+      }
+    },
+    {
+      "type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "trip_distance",
+        "min_value": 0.01,
+        "max_value": 100.0,
+        "mostly": 0.98
+      },
+      "meta": {
+        "category": "ranges"
+      }
+    },
+    {
+      "type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "fare_amount",
+        "min_value": 2.5,
+        "max_value": 2500.0,
+        "mostly": 0.99
+      },
+      "meta": {
+        "category": "ranges"
+      }
+    },
+    {
+      "type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "total_amount",
+        "min_value": 2.5,
+        "max_value": 2500.0,
+        "mostly": 0.99
+      },
+      "meta": {
+        "category": "ranges"
+      }
+    },
+    {
+      "type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "PULocationID",
+        "min_value": 1,
+        "max_value": 265
+      },
+      "meta": {
+        "category": "ranges"
+      }
+    },
+    {
+      "type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "DOLocationID",
+        "min_value": 1,
+        "max_value": 265
+      },
+      "meta": {
+        "category": "ranges"
+      }
+    },
+    {
+      "type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "improvement_surcharge",
+        "min_value": 0.0,
+        "max_value": 1.0
+      },
+      "meta": {
+        "category": "ranges"
+      }
+    },
+    {
+      "type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "congestion_surcharge",
+        "min_value": 0.0,
+        "max_value": 2.5,
+        "mostly": 0.99
+      },
+      "meta": {
+        "category": "ranges"
+      }
+    },
+    {
+      "type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "Airport_fee",
+        "min_value": 0.0,
+        "max_value": 1.75,
+        "mostly": 0.99
+      },
+      "meta": {
+        "category": "ranges"
+      }
+    },
+    {
+      "type": "expect_column_values_to_be_in_set",
+      "kwargs": {
+        "column": "VendorID",
+        "value_set": [
+          1,
+          2
+        ]
+      },
+      "meta": {
+        "category": "categories"
+      }
+    },
+    {
+      "type": "expect_column_values_to_be_in_set",
+      "kwargs": {
+        "column": "store_and_fwd_flag",
+        "value_set": [
+          "N",
+          "Y"
+        ],
+        "mostly": 0.99
+      },
+      "meta": {
+        "category": "categories"
+      }
+    },
+    {
+      "type": "expect_column_values_to_be_in_set",
+      "kwargs": {
+        "column": "payment_type",
+        "value_set": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "mostly": 0.99
+      },
+      "meta": {
+        "category": "categories"
+      }
+    },
+    {
+      "type": "expect_column_values_to_be_in_set",
+      "kwargs": {
+        "column": "RatecodeID",
+        "value_set": [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0
+        ],
+        "mostly": 0.99
+      },
+      "meta": {
+        "category": "categories"
+      }
+    }
+  ]
+}

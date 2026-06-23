@@ -1,0 +1,203 @@
+{
+  "dataset": "NYC Yellow Taxi Trip Records 2024",
+  "source": "TLC / Kaggle (usmanshams/nyc-yellow-taxi-dataset-2024)",
+  "baseline_derived_from": "yellow_tripdata_2024-01.parquet (clean slice, 2,696,506 rows)",
+  "created": "2024-01-01",
+  "schema": {
+    "expected_columns": [
+      "VendorID",
+      "tpep_pickup_datetime",
+      "tpep_dropoff_datetime",
+      "passenger_count",
+      "trip_distance",
+      "RatecodeID",
+      "store_and_fwd_flag",
+      "PULocationID",
+      "DOLocationID",
+      "payment_type",
+      "fare_amount",
+      "extra",
+      "mta_tax",
+      "tip_amount",
+      "tolls_amount",
+      "improvement_surcharge",
+      "total_amount",
+      "congestion_surcharge",
+      "Airport_fee"
+    ],
+    "expected_dtypes": {
+      "VendorID": "int32",
+      "tpep_pickup_datetime": "datetime64",
+      "tpep_dropoff_datetime": "datetime64",
+      "passenger_count": "float64",
+      "trip_distance": "float64",
+      "RatecodeID": "float64",
+      "store_and_fwd_flag": "object",
+      "PULocationID": "int32",
+      "DOLocationID": "int32",
+      "payment_type": "int64",
+      "fare_amount": "float64",
+      "extra": "float64",
+      "mta_tax": "float64",
+      "tip_amount": "float64",
+      "tolls_amount": "float64",
+      "improvement_surcharge": "float64",
+      "total_amount": "float64",
+      "congestion_surcharge": "float64",
+      "Airport_fee": "float64"
+    }
+  },
+  "null_thresholds": {
+    "description": "Max acceptable null rate (%) per column. Exceeding this flags a null anomaly.",
+    "columns": {
+      "VendorID": 0.0,
+      "tpep_pickup_datetime": 0.0,
+      "tpep_dropoff_datetime": 0.0,
+      "passenger_count": 1.0,
+      "trip_distance": 0.0,
+      "RatecodeID": 1.0,
+      "store_and_fwd_flag": 1.0,
+      "PULocationID": 0.0,
+      "DOLocationID": 0.0,
+      "payment_type": 0.0,
+      "fare_amount": 0.0,
+      "extra": 0.0,
+      "mta_tax": 0.0,
+      "tip_amount": 0.0,
+      "tolls_amount": 0.0,
+      "improvement_surcharge": 0.0,
+      "total_amount": 0.0,
+      "congestion_surcharge": 1.0,
+      "Airport_fee": 1.0
+    }
+  },
+  "value_ranges": {
+    "description": "Business-rule-derived valid ranges. Values outside these are flagged as out-of-range.",
+    "columns": {
+      "VendorID": {
+        "min": 1,
+        "max": 2
+      },
+      "passenger_count": {
+        "min": 1,
+        "max": 6
+      },
+      "trip_distance": {
+        "min": 0.01,
+        "max": 100.0
+      },
+      "RatecodeID": {
+        "min": 1,
+        "max": 6
+      },
+      "PULocationID": {
+        "min": 1,
+        "max": 265
+      },
+      "DOLocationID": {
+        "min": 1,
+        "max": 265
+      },
+      "payment_type": {
+        "min": 1,
+        "max": 4
+      },
+      "fare_amount": {
+        "min": 2.5,
+        "max": 2500.0
+      },
+      "extra": {
+        "min": -2.5,
+        "max": 14.25
+      },
+      "mta_tax": {
+        "min": 0.0,
+        "max": 4.0
+      },
+      "tip_amount": {
+        "min": 0.0,
+        "max": 500.0
+      },
+      "tolls_amount": {
+        "min": 0.0,
+        "max": 200.0
+      },
+      "improvement_surcharge": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "total_amount": {
+        "min": 2.5,
+        "max": 2500.0
+      },
+      "congestion_surcharge": {
+        "min": 0.0,
+        "max": 2.5
+      },
+      "Airport_fee": {
+        "min": 0.0,
+        "max": 1.75
+      }
+    }
+  },
+  "valid_categories": {
+    "description": "Exhaustive set of expected values for categorical columns.",
+    "columns": {
+      "VendorID": [
+        1,
+        2
+      ],
+      "store_and_fwd_flag": [
+        "N",
+        "Y"
+      ],
+      "RatecodeID": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0
+      ],
+      "payment_type": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "datetime_rules": {
+    "tpep_pickup_datetime": {
+      "earliest_valid": "2009-01-01",
+      "description": "TLC data starts 2009. Dates before this indicate bad data."
+    },
+    "tpep_dropoff_datetime": {
+      "must_be_after": "tpep_pickup_datetime",
+      "description": "Dropoff must always be after pickup."
+    }
+  },
+  "statistics": {
+    "description": "Descriptive stats from the clean baseline (for reference/drift monitoring).",
+    "rows_in_baseline": 2696506,
+    "trip_distance": {
+      "p25": 1.0,
+      "p50": 1.68,
+      "p75": 3.08,
+      "p99": 20.04
+    },
+    "fare_amount": {
+      "p25": 8.6,
+      "p50": 12.8,
+      "p75": 19.8,
+      "p99": 73.0
+    },
+    "total_amount": {
+      "p25": 15.45,
+      "p50": 20.02,
+      "p75": 28.3,
+      "p99": 103.34
+    },
+    "passenger_count_mode": 1
+  }
+}

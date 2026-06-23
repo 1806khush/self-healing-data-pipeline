@@ -1,0 +1,303 @@
+{
+  "broken_nulls": {
+    "batch_id": "broken_nulls",
+    "timestamp": "2026-06-12T20:49:42.956199+00:00",
+    "seed": 42,
+    "source_rows": 50000,
+    "output_rows": 50000,
+    "injections": [
+      {
+        "injection_type": "nulls",
+        "details": [
+          {
+            "column": "passenger_count",
+            "null_rate": 0.15,
+            "rows_injected": 7500
+          },
+          {
+            "column": "fare_amount",
+            "null_rate": 0.12,
+            "rows_injected": 6000
+          },
+          {
+            "column": "trip_distance",
+            "null_rate": 0.1,
+            "rows_injected": 5000
+          },
+          {
+            "column": "total_amount",
+            "null_rate": 0.08,
+            "rows_injected": 4000
+          }
+        ],
+        "total_rows_affected": 22500
+      }
+    ],
+    "injection_types": [
+      "nulls"
+    ]
+  },
+  "broken_type_errors": {
+    "batch_id": "broken_type_errors",
+    "timestamp": "2026-06-12T20:49:44.046107+00:00",
+    "seed": 42,
+    "source_rows": 50000,
+    "output_rows": 50000,
+    "injections": [
+      {
+        "injection_type": "type_errors",
+        "details": [
+          {
+            "column": "fare_amount",
+            "error_type": "dollar",
+            "rate": 0.2,
+            "rows_injected": 10000,
+            "sample_values": [
+              "$9.30",
+              "$12.80",
+              "$70.00"
+            ]
+          },
+          {
+            "column": "trip_distance",
+            "error_type": "units",
+            "rate": 0.2,
+            "rows_injected": 10000,
+            "sample_values": [
+              "1.59 miles",
+              "0.54 miles",
+              "20.31 miles"
+            ]
+          },
+          {
+            "column": "total_amount",
+            "error_type": "na_string",
+            "rate": 0.2,
+            "rows_injected": 10000,
+            "sample_values": [
+              "null",
+              "missing",
+              "--"
+            ]
+          }
+        ],
+        "total_rows_affected": 30000
+      }
+    ],
+    "injection_types": [
+      "type_errors"
+    ]
+  },
+  "broken_outliers": {
+    "batch_id": "broken_outliers",
+    "timestamp": "2026-06-12T20:49:45.244693+00:00",
+    "seed": 42,
+    "source_rows": 50000,
+    "output_rows": 50000,
+    "injections": [
+      {
+        "injection_type": "outliers",
+        "details": [
+          {
+            "column": "trip_distance",
+            "injected_value": 99999.0,
+            "rate": 0.03,
+            "rows_injected": 1500
+          },
+          {
+            "column": "fare_amount",
+            "injected_value": -500.0,
+            "rate": 0.03,
+            "rows_injected": 1500
+          },
+          {
+            "column": "passenger_count",
+            "injected_value": 0,
+            "rate": 0.02,
+            "rows_injected": 1000
+          },
+          {
+            "column": "total_amount",
+            "injected_value": -900.0,
+            "rate": 0.02,
+            "rows_injected": 1000
+          },
+          {
+            "column": "RatecodeID",
+            "injected_value": 99.0,
+            "rate": 0.01,
+            "rows_injected": 500
+          }
+        ],
+        "total_rows_affected": 5500
+      }
+    ],
+    "injection_types": [
+      "outliers"
+    ]
+  },
+  "broken_schema_drift": {
+    "batch_id": "broken_schema_drift",
+    "timestamp": "2026-06-12T20:49:46.405155+00:00",
+    "seed": 42,
+    "source_rows": 50000,
+    "output_rows": 50000,
+    "injections": [
+      {
+        "injection_type": "schema_drift",
+        "details": {
+          "renamed": {
+            "passenger_count": "pax_count",
+            "tpep_pickup_datetime": "pickup_time"
+          },
+          "dropped": [
+            "Airport_fee",
+            "congestion_surcharge"
+          ],
+          "added": {
+            "source_system": "legacy_v1",
+            "pipeline_version": "0.9"
+          }
+        },
+        "total_rows_affected": 50000
+      }
+    ],
+    "injection_types": [
+      "schema_drift"
+    ]
+  },
+  "broken_mixed_light": {
+    "batch_id": "broken_mixed_light",
+    "timestamp": "2026-06-12T20:49:47.503803+00:00",
+    "seed": 42,
+    "source_rows": 50000,
+    "output_rows": 50000,
+    "injections": [
+      {
+        "injection_type": "nulls",
+        "details": [
+          {
+            "column": "passenger_count",
+            "null_rate": 0.05,
+            "rows_injected": 2500
+          },
+          {
+            "column": "fare_amount",
+            "null_rate": 0.03,
+            "rows_injected": 1500
+          }
+        ],
+        "total_rows_affected": 4000
+      },
+      {
+        "injection_type": "outliers",
+        "details": [
+          {
+            "column": "trip_distance",
+            "injected_value": 99999.0,
+            "rate": 0.01,
+            "rows_injected": 500
+          },
+          {
+            "column": "fare_amount",
+            "injected_value": -50.0,
+            "rate": 0.01,
+            "rows_injected": 500
+          }
+        ],
+        "total_rows_affected": 1000
+      }
+    ],
+    "injection_types": [
+      "nulls",
+      "outliers"
+    ]
+  },
+  "broken_mixed_heavy": {
+    "batch_id": "broken_mixed_heavy",
+    "timestamp": "2026-06-12T20:49:48.660899+00:00",
+    "seed": 42,
+    "source_rows": 50000,
+    "output_rows": 50000,
+    "injections": [
+      {
+        "injection_type": "nulls",
+        "details": [
+          {
+            "column": "passenger_count",
+            "null_rate": 0.2,
+            "rows_injected": 10000
+          },
+          {
+            "column": "fare_amount",
+            "null_rate": 0.15,
+            "rows_injected": 7500
+          },
+          {
+            "column": "trip_distance",
+            "null_rate": 0.12,
+            "rows_injected": 6000
+          }
+        ],
+        "total_rows_affected": 23500
+      },
+      {
+        "injection_type": "type_errors",
+        "details": [
+          {
+            "column": "fare_amount",
+            "error_type": "dollar",
+            "rate": 0.15,
+            "rows_injected": 7500,
+            "sample_values": [
+              "$12.10",
+              NaN,
+              "$17.00"
+            ]
+          },
+          {
+            "column": "trip_distance",
+            "error_type": "units",
+            "rate": 0.15,
+            "rows_injected": 7500,
+            "sample_values": [
+              "1.49 miles",
+              NaN,
+              "2.45 miles"
+            ]
+          }
+        ],
+        "total_rows_affected": 15000
+      },
+      {
+        "injection_type": "outliers",
+        "details": [
+          {
+            "column": "trip_distance",
+            "injected_value": 99999.0,
+            "rate": 0.05,
+            "rows_injected": 2500
+          },
+          {
+            "column": "fare_amount",
+            "injected_value": -500.0,
+            "rate": 0.05,
+            "rows_injected": 2500
+          },
+          {
+            "column": "passenger_count",
+            "injected_value": 0,
+            "rate": 0.04,
+            "rows_injected": 2000
+          }
+        ],
+        "total_rows_affected": 7000
+      }
+    ],
+    "injection_types": [
+      "nulls",
+      "type_errors",
+      "outliers"
+    ]
+  }
+}
