@@ -282,8 +282,3 @@ AuditVerifier('logs/').verify()
 
 ---
 
-## Roadmap (Days 29–31)
-
-- **Day 29** — Interview story & project write-up
-- **Day 30** — Record demo video
-- **Day 31** — Final review, GitHub push, resume/portfolio update
